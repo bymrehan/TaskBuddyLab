@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-scheme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaskBuddyLab Privacy Policy</title>
+<link rel="icon" type="image/png" href="../assets/icons/icon32.png">
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/base.css">
+<link rel="stylesheet" href="../styles/doc.css">
+</head>
+<body class="doc">
+<main class="doc__wrap">
+  <div class="doc__hero">
+    <img src="../assets/icons/logo.svg" alt="" width="72" height="72">
+    <div><span class="doc__brand">By MRehan</span><h1>Privacy Policy</h1><p>TaskBuddyLab for Chrome · version 1.1.1 · effective 15 November 2026</p></div>
+  </div>
+
+  <div class="doc__card"><p><b>In short:</b> TaskBuddyLab keeps your tasks and settings in your browser's extension storage on this device, plus a private backup copy in your own Google account through Chrome Sync (if Chrome sync is on; you can turn this off). By MRehan does not run a server for TaskBuddyLab and does not receive, sell or share your data. There is no account, no analytics, no advertising and no tracking. Apart from Chrome Sync, nothing leaves your device because of TaskBuddyLab — searches you type are run by Chrome with your own default search engine.</p></div>
+
+  <h2>1. What TaskBuddyLab stores, and where</h2>
+  <p>Everything below is saved with Chrome's <code>chrome.storage.local</code> API, on your computer, inside your Chrome profile. Automatic snapshots of tasks, settings and layouts are also kept there (daily, before updates, imports and restores) so your data can be recovered.</p>
+  <p><b>Chrome Sync.</b> Tasks, settings and layouts are also copied with Chrome's <code>chrome.storage.sync</code> API so they appear on every Chrome signed in to your Google account and survive a deleted profile or a new computer. This copy is stored by Google as part of your Chrome sync data, under Google's privacy policy; By MRehan cannot access it. Activity history, reminder bookkeeping and uploaded images are not synced. Turn it off in Settings → Sync &amp; backup, or in Chrome's own sync settings.</p>
+  <table>
+    <tr><th>Data</th><th>Why</th></tr>
+    <tr><td>Tasks: title, notes (rich text), deadline, priority, category, tags, colour, pin, assigned character, reminder choices, snooze, created/completed times</td><td>The core task manager.</td></tr>
+    <tr><td>Settings: design, wallpaper, character, reminder, quiet-hours, motion and widget preferences, and the optional name you enter for greetings</td><td>Remembering your choices.</td></tr>
+    <tr><td>Layouts from Customize, including any background image you upload</td><td>Restoring your customized workspace. Uploaded images are resized and stored locally.</td></tr>
+    <tr><td>Activity history (last 400 events such as "created", "completed", "rescheduled", with task title and time)</td><td>The History view in the task manager.</td></tr>
+    <tr><td>Reminder bookkeeping (which reminders already fired) and dismissed billboards</td><td>Making sure each reminder is shown only once.</td></tr>
+  </table>
+  <p>Some small per-page preferences may also be kept by the browser for the extension's own pages. TaskBuddyLab does not use cookies.</p>
+
+  <h2>2. Permissions and what they are used for</h2>
+  <table>
+    <tr><th>Permission</th><th>Use</th></tr>
+    <tr><td><code>storage</code>, <code>unlimitedStorage</code></td><td>Saving the data above locally (unlimited so large task lists, snapshots and background images fit), and the Chrome Sync copy described in section 1.</td></tr>
+    <tr><td><code>search</code></td><td>Runs searches from the new tab's search box with your own default search engine.</td></tr>
+    <tr><td><code>alarms</code>, <code>notifications</code></td><td>Checking deadlines and showing reminder notifications, including when no TaskBuddyLab tab is open.</td></tr>
+    <tr><td>New tab override</td><td>Showing TaskBuddyLab on new tabs. You can switch back to Chrome's new tab in Settings or the popup.</td></tr>
+    <tr><td><code>bookmarks</code>, <code>favicon</code></td><td>Showing and managing your bookmarks bar with site icons. Bookmarks are read locally and never transmitted.</td></tr>
+    <tr><td><code>tabGroups</code></td><td>"Open in new tab group" from the bookmarks right-click menu, only when you choose it.</td></tr>
+    <tr><td><i>Optional</i> <code>topSites</code></td><td>Requested only if you choose "Most visited" shortcut tiles. Read locally, never transmitted.</td></tr>
+    </table>
+
+  <h2>3. Network requests</h2>
+  <ul>
+    <li><b>No remote code.</b> All scripts, fonts, images and character art ship inside the extension. TaskBuddyLab works offline.</li>
+    <li><b>Search box.</b> When you search, TaskBuddyLab hands your query to Chrome (<code>chrome.search</code> API), which searches with the default search engine you chose in Chrome's settings — exactly like searching from the address bar. Typed web addresses are simply opened. TaskBuddyLab never sees, sends or saves your searches.</li>
+    <li>TaskBuddyLab never reads the web pages you visit and never collects your browsing history.</li>
+  </ul>
+
+  <h2>4. Characters and "smart" behaviour</h2>
+  <p>Character moods, dialogue and reminders are produced by local rules and a built-in list of lines. TaskBuddyLab does not use any AI model or external language service, and your tasks are never sent anywhere to generate text.</p>
+
+  <h2>5. Your control</h2>
+  <ul>
+    <li><b>Export</b> a JSON backup any time (Settings → Privacy &amp; data). The file is saved to your computer only.</li>
+    <li><b>Restore</b> any automatic snapshot from Settings → Sync &amp; backup.</li>
+    <li><b>Delete</b> all TaskBuddyLab data from Settings → Privacy &amp; data → Delete all data (with sync on, this also deletes it on your other synced devices). Snapshots can be deleted in Settings → Sync &amp; backup.</li>
+    <li><b>Uninstalling</b> TaskBuddyLab removes its local data from Chrome. The Chrome Sync copy stays in your Google account (so reinstalling brings it back) until you delete it from TaskBuddyLab or clear your Chrome sync data at <code>chrome://settings/syncSetup</code> / your Google Account.</li>
+    <li>Optional permissions can be removed at <code>chrome://extensions</code> → TaskBuddyLab → Details.</li>
+  </ul>
+
+  <h2>6. Children</h2>
+  <p>TaskBuddyLab does not knowingly collect personal information from anyone, including children, because it does not collect data at all.</p>
+
+  <h2>7. Changes and contact</h2>
+  <p>If TaskBuddyLab's data practices change, this policy will be updated and the new version shipped with the extension. Questions: <a href="mailto:therehanco@gmail.com">therehanco@gmail.com</a>.</p>
+
+  <div class="doc__foot"><span>© By MRehan</span><a href="about.html">About TaskBuddyLab</a></div>
+</main>
+<script type="module" src="../src/doc-theme.js"></script>
+</body>
+</html>
