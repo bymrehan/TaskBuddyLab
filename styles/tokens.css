@@ -1,0 +1,84 @@
+/* ============ TaskBuddyLab design tokens — By MRehan ============
+   Brand palette: Buddy Coral (primary), Meadow, Sky, Butter, Grape on warm Paper / deep Plum ink.
+   Type: Fredoka (display, rounded & friendly) + Inter (UI). Fraunces & Space Grotesk are template voices.
+   All fonts are bundled (SIL OFL 1.1, see assets/fonts/LICENSE-*.txt). */
+@font-face { font-family: "Inter"; src: url("../assets/fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Fredoka"; src: url("../assets/fonts/fredoka.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("../assets/fonts/fraunces.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("../assets/fonts/space-grotesk.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+
+:root {
+  /* brand */
+  --coral: #ff6b57; --coral-600: #ef5a43; --coral-700: #d4452f; --coral-100: #ffe4de;
+  --meadow: #36b26a; --meadow-100: #dcf4e5;
+  --sky: #3d7bff; --sky-100: #e0eaff;
+  --butter: #ffc94d; --butter-100: #fff3d1;
+  --grape: #8b6cf6; --grape-100: #ece6ff;
+  --plum: #231c33; --plum-2: #3a3150;
+  --paper: #fbf7f2; --paper-2: #f3ece2;
+
+  /* semantic (light) */
+  --bg: var(--paper);
+  --surface: #ffffff;
+  --surface-2: #f6f1ea;
+  --surface-3: #ece5da;
+  --ink: var(--plum);
+  --ink-2: #5d5570;
+  --ink-3: #8c859b;
+  --line: rgba(35, 28, 51, .1);
+  --line-2: rgba(35, 28, 51, .18);
+  --accent: var(--sky);
+  --accent-ink: #ffffff;
+  --accent-soft: var(--sky-100);
+  --focus: #3d7bff;
+  --danger: #e5484d; --warn: #f59e0b; --ok: var(--meadow);
+  --overdue: #e5484d; --soon: #f08c1a;
+  --p-low: #8b93a7; --p-normal: #6f7a92; --p-high: #f59e0b; --p-urgent: #ef4444;
+
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Fredoka", "Inter", system-ui, sans-serif;
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-tech: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body: var(--font-ui);
+  --fs: 1;   /* template / user font scale */
+
+  --r-xs: 6px; --r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-xl: 28px; --r-pill: 999px;
+  --sh-1: 0 1px 2px rgba(35, 28, 51, .06), 0 1px 1px rgba(35, 28, 51, .04);
+  --sh-2: 0 6px 18px rgba(35, 28, 51, .10), 0 2px 4px rgba(35, 28, 51, .06);
+  --sh-3: 0 18px 50px rgba(35, 28, 51, .18), 0 4px 12px rgba(35, 28, 51, .08);
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-spring: cubic-bezier(.3, 1.4, .5, 1);
+  --t-fast: .14s; --t-med: .24s; --t-slow: .42s;
+
+  --panel-base: #ffffff;
+  --panel-a: .84;
+  --panel: color-mix(in srgb, var(--panel-base) calc(var(--panel-a) * 100%), transparent);
+  --panel-solid: var(--panel-base);
+  --panel-ink: var(--ink);
+  --r-scale: 1;
+  --sh-k: 1;
+  --panel-blur: 14px;
+  --panel-border: rgba(255, 255, 255, .7);
+}
+
+/* dark */
+:root[data-scheme="dark"] {
+  --paper: #15121f; --paper-2: #1f1b2c;
+  --bg: #15121f;
+  --surface: #1f1b2c;
+  --surface-2: #272237;
+  --surface-3: #312b44;
+  --ink: #f4effa;
+  --ink-2: #bdb4cf;
+  --ink-3: #8a829e;
+  --line: rgba(255, 255, 255, .09);
+  --line-2: rgba(255, 255, 255, .16);
+  --accent-soft: rgba(61, 123, 255, .18);
+  --panel-base: #1c182a;
+  --panel-a: .8;
+  --panel-ink: #f4effa;
+  --panel-border: rgba(255, 255, 255, .08);
+  --sh-2: 0 8px 22px rgba(0, 0, 0, .35), 0 2px 4px rgba(0, 0, 0, .2);
+  --sh-3: 0 22px 60px rgba(0, 0, 0, .5), 0 4px 12px rgba(0, 0, 0, .3);
+  color-scheme: dark;
+}

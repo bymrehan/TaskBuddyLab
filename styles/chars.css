@@ -1,0 +1,274 @@
+/* ============ TaskBuddyLab characters: expressions + motion ============ */
+.tfc { display: block; width: 100%; height: 100%; overflow: visible; }
+.tfc .c-rig { transform-origin: 50px 114px; }
+.tfc .c-body-g { transform-origin: 50px 108px; }
+.tfc .c-eye, .tfc .c-eyes, .tfc .c-brow-l, .tfc .c-brow-r, .tfc .m, .tfc .fx > *, .tfc .acc-spin > *, .tfc .c-pupil { transform-box: fill-box; transform-origin: center; }
+.tfc .c-lid { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(0); transition: transform .25s ease; }
+.tfc .c-pupil { transform: translate(calc(var(--px, 0) * 1px), calc(var(--py, 0) * 1px)); transition: transform .16s ease-out; }
+.tfc .c-brow-l, .tfc .c-brow-r { transition: transform .3s cubic-bezier(.3, 1.4, .5, 1); }
+
+/* ---- mouths ---- */
+.tfc .m { display: none; }
+.tfc[data-mouth="smile"] .m-smile, .tfc[data-mouth="grin"] .m-grin, .tfc[data-mouth="open"] .m-open,
+.tfc[data-mouth="small"] .m-small, .tfc[data-mouth="flat"] .m-flat, .tfc[data-mouth="frown"] .m-frown,
+.tfc[data-mouth="wobble"] .m-wobble, .tfc[data-mouth="smirk"] .m-smirk { display: inline; }
+
+/* ---- eyes ---- */
+.tfc .c-eyes { animation: tfc-blink var(--blink, 4.8s) infinite; animation-delay: var(--blinkd, 0s); }
+.tfc .c-eyes-happy, .tfc .c-eyes-closed { display: none; }
+.tfc[data-eyes="happy"] .c-eyes, .tfc[data-eyes="closed"] .c-eyes { display: none; }
+.tfc[data-eyes="happy"] .c-eyes-happy, .tfc[data-eyes="closed"] .c-eyes-closed { display: inline; }
+.tfc[data-lids="low"] .c-lid { transform: scaleY(.3); }
+.tfc[data-lids="half"] .c-lid { transform: scaleY(.46); }
+.tfc[data-lids="sleepy"] .c-lid { transform: scaleY(.62); }
+.tfc[data-emotion="disappointed"] .c-pupil { --py: 1.6; }
+.tfc[data-emotion="sleepy"] .c-pupil { --py: 1.2; }
+@keyframes tfc-blink { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(.08); } }
+
+/* ---- brows ---- */
+.tfc[data-brows="up"] .c-brow-l, .tfc[data-brows="up"] .c-brow-r { transform: translateY(-1.4px); }
+.tfc[data-brows="high"] .c-brow-l, .tfc[data-brows="high"] .c-brow-r { transform: translateY(-3.2px); }
+.tfc[data-brows="focus"] .c-brow-l { transform: translateY(1.6px) rotate(9deg); }
+.tfc[data-brows="focus"] .c-brow-r { transform: translateY(1.6px) rotate(-9deg); }
+.tfc[data-brows="angry"] .c-brow-l { transform: translateY(1.4px) rotate(20deg); }
+.tfc[data-brows="angry"] .c-brow-r { transform: translateY(1.4px) rotate(-20deg); }
+.tfc[data-brows="worried"] .c-brow-l { transform: translateY(-1.5px) rotate(-16deg); }
+.tfc[data-brows="worried"] .c-brow-r { transform: translateY(-1.5px) rotate(16deg); }
+.tfc[data-brows="sad"] .c-brow-l { transform: rotate(-12deg); }
+.tfc[data-brows="sad"] .c-brow-r { transform: rotate(12deg); }
+.tfc[data-brows="quizzical"] .c-brow-l { transform: translateY(-3px) rotate(-8deg); }
+.tfc[data-brows="quizzical"] .c-brow-r { transform: translateY(1px) rotate(4deg); }
+
+/* ---- effects ---- */
+.tfc .fx { display: none; }
+.tfc[data-fx="sweat"] .fx-sweat, .tfc[data-fx="anger"] .fx-anger, .tfc[data-fx="tear"] .fx-tear,
+.tfc[data-fx="zzz"] .fx-zzz, .tfc[data-fx="spark"] .fx-spark, .tfc[data-fx="q"] .fx-q { display: inline; }
+.tfc .fx-sweat > * { animation: tfc-drip 1.6s ease-in infinite; }
+.tfc .fx-tear > * { animation: tfc-drip 2.2s ease-in infinite; }
+.tfc .fx-anger > * { animation: tfc-pulse .9s ease-in-out infinite; }
+.tfc .fx-zzz text { animation: tfc-z 2.7s ease-out infinite; opacity: 0; }
+.tfc .fx-zzz .z2 { animation-delay: .9s; } .tfc .fx-zzz .z3 { animation-delay: 1.8s; }
+.tfc .fx-spark > * { animation: tfc-twinkle 1.1s ease-in-out infinite; }
+.tfc .fx-spark .s2 { animation-delay: .35s; } .tfc .fx-spark .s3 { animation-delay: .7s; }
+.tfc .fx-q > * { animation: tfc-pulse 1.4s ease-in-out infinite; }
+@keyframes tfc-drip { 0% { transform: translateY(-2px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(6px); opacity: 0; } }
+@keyframes tfc-pulse { 0%, 100% { transform: scale(.85); } 50% { transform: scale(1.15); } }
+@keyframes tfc-z { 0% { opacity: 0; transform: translate(0, 4px); } 30% { opacity: .9; } 100% { opacity: 0; transform: translate(4px, -8px); } }
+@keyframes tfc-twinkle { 0%, 100% { transform: scale(.4) rotate(0); opacity: .3; } 50% { transform: scale(1.1) rotate(45deg); opacity: 1; } }
+
+/* ---- accessories (cheap, continuous) ---- */
+.tfc .acc-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: tfc-sway 3.4s ease-in-out infinite; }
+.tfc .acc-spin > * { animation: tfc-prop .5s linear infinite; }
+.tfc .acc-blink { animation: tfc-glow 2.4s ease-in-out infinite; }
+.tfc .acc-flutter { animation: tfc-flutter 1.6s ease-in-out infinite; }
+.tfc .acc-flop { transform-box: fill-box; transform-origin: 20% 90%; animation: tfc-sway 5s ease-in-out infinite; }
+.tfc .acc-bob { animation: tfc-bob 2.6s ease-in-out infinite; }
+.tfc .acc-flicker { transform-box: fill-box; animation: tfc-flicker 1.1s ease-in-out infinite; }
+@keyframes tfc-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes tfc-flicker { 0%, 100% { transform: scale(1) rotate(-2deg); } 30% { transform: scale(1.08, .94) rotate(2deg); } 60% { transform: scale(.95, 1.06) rotate(-1deg); } }
+@keyframes tfc-sway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes tfc-prop { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(.15); } }
+@keyframes tfc-glow { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@keyframes tfc-flutter { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-14deg); } }
+
+/* ---- idle breathing ---- */
+.tfc .c-body-g { animation: tfc-breathe var(--breath, 3.4s) ease-in-out infinite; }
+@keyframes tfc-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, 1.03); } }
+
+/* ================= Actor wrapper ================= */
+.tb-stage__actors { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.tfa { position: absolute; left: 0; top: 0; width: var(--size, 84px); height: calc(var(--size, 84px) * 1.2);
+  transform: translate3d(var(--ax, 0px), var(--ay, 0px), 0) rotate(var(--arot, 0deg)) scale(var(--depth, 1)); transform-origin: 50% 100%;
+  margin-left: calc(var(--size, 84px) / -2); margin-top: calc(var(--size, 84px) * -1.2);
+  pointer-events: none; will-change: transform; }
+.tfa__hit { position: absolute; inset: 18% 14% 4%; pointer-events: auto; cursor: pointer; border-radius: 40%; }
+.tfa__flip { position: absolute; inset: 0; transition: transform .25s ease; }
+.tfa.face-left .tfa__flip { transform: scaleX(-1); }
+.tfa__tag { position: absolute; left: 50%; bottom: -6px; transform: translate(-50%, 100%); white-space: nowrap; max-width: 180px;
+  overflow: hidden; text-overflow: ellipsis; font: 600 11px/1.2 var(--font-ui); color: var(--tag-ink, #231c33);
+  background: var(--tag-bg, rgba(255, 255, 255, .86)); padding: 3px 8px; border-radius: 999px; box-shadow: 0 2px 8px rgba(20, 14, 40, .14);
+  opacity: 0; transition: opacity .2s; pointer-events: none; }
+.tfa__tag b { font-weight: 700; }
+.tfa:hover .tfa__tag, .names-always .tfa__tag, .tfa.is-selected .tfa__tag { opacity: 1; }
+.names-never .tfa__tag { display: none; }
+.tfa.is-done { filter: saturate(.9); }
+.tfa__flag { position: absolute; right: 2%; top: 4%; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center;
+  font: 700 11px/1 var(--font-ui); color: #fff; background: #ef5a43; box-shadow: 0 2px 6px rgba(0, 0, 0, .2); pointer-events: none; }
+.tfa__flag[hidden] { display: none; }
+.tfa__flag.soon { background: #f59e0b; }
+
+/* walking & running */
+.tfa.is-walking .c-leg-l { animation: tfa-leg calc(.52s / var(--spd, 1)) ease-in-out infinite alternate; }
+.tfa.is-walking .c-leg-r { animation: tfa-leg calc(.52s / var(--spd, 1)) ease-in-out infinite alternate-reverse; }
+.tfa.is-walking .c-arm-l { animation: tfa-arm calc(.52s / var(--spd, 1)) ease-in-out infinite alternate-reverse; }
+.tfa.is-walking .c-arm-r { animation: tfa-arm calc(.52s / var(--spd, 1)) ease-in-out infinite alternate; }
+.tfa.is-walking .c-rig { animation: tfa-bob calc(.26s / var(--spd, 1)) ease-in-out infinite alternate; }
+.tfa.is-running .c-leg-l, .tfa.is-running .c-leg-r, .tfa.is-running .c-arm-l, .tfa.is-running .c-arm-r { animation-duration: .3s; }
+.tfa.is-running .c-rig { animation-duration: .15s; }
+@keyframes tfa-leg { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+@keyframes tfa-arm { from { transform: rotate(-26deg); } to { transform: rotate(30deg); } }
+@keyframes tfa-bob { from { transform: translateY(0); } to { transform: translateY(calc(-2.5px * var(--bnc, 1))); } }
+
+/* one-shot actions */
+.tfa.act-wave .c-arm-r { animation: tfa-wave 1.1s ease-in-out 1; }
+@keyframes tfa-wave { 0% { transform: rotate(0); } 20% { transform: rotate(-150deg); } 40% { transform: rotate(-120deg); } 60% { transform: rotate(-155deg); } 80% { transform: rotate(-125deg); } 100% { transform: rotate(0); } }
+.tfa.act-jump .c-rig { animation: tfa-jump .75s cubic-bezier(.3, .7, .4, 1) 1; }
+.tfa.act-jump .c-shadow, .tfa.act-hop .c-shadow, .tfa.act-celebrate .c-shadow { animation: tfa-shadow .75s ease 1; transform-box: fill-box; transform-origin: center; }
+@keyframes tfa-jump { 0% { transform: translateY(0) scale(1, 1); } 15% { transform: translateY(2px) scale(1.12, .86); } 45% { transform: translateY(calc(-26px * var(--bnc, 1))) scale(.94, 1.08); } 75% { transform: translateY(0) scale(1.1, .9); } 100% { transform: translateY(0) scale(1, 1); } }
+@keyframes tfa-shadow { 0%, 100% { transform: scale(1); opacity: 1; } 45% { transform: scale(.6); opacity: .5; } }
+.tfa.act-hop .c-rig { animation: tfa-hop .42s ease-out 2; }
+@keyframes tfa-hop { 0%, 100% { transform: translateY(0) scale(1, 1); } 40% { transform: translateY(calc(-10px * var(--bnc, 1))) scale(.97, 1.04); } 80% { transform: translateY(0) scale(1.05, .95); } }
+.tfa.act-celebrate .c-rig { animation: tfa-jump .75s cubic-bezier(.3, .7, .4, 1) 2; }
+.tfa.act-celebrate .c-arm-l { animation: tfa-cheer-l .375s ease-in-out 4 alternate; }
+.tfa.act-celebrate .c-arm-r { animation: tfa-cheer-r .375s ease-in-out 4 alternate; }
+@keyframes tfa-cheer-l { from { transform: rotate(120deg); } to { transform: rotate(160deg); } }
+@keyframes tfa-cheer-r { from { transform: rotate(-120deg); } to { transform: rotate(-160deg); } }
+.tfa.act-dance .c-rig { animation: tfa-dance .46s ease-in-out 6 alternate; }
+.tfa.act-dance .c-arm-l { animation: tfa-cheer-l .46s ease-in-out 6 alternate; }
+.tfa.act-dance .c-arm-r { animation: tfa-cheer-r .46s ease-in-out 6 alternate-reverse; }
+@keyframes tfa-dance { from { transform: rotate(-9deg) translateY(0); } to { transform: rotate(9deg) translateY(-6px); } }
+.tfa.act-shake .c-rig { animation: tfa-shake .36s ease-in-out 2; }
+@keyframes tfa-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-3px) rotate(-3deg); } 75% { transform: translateX(3px) rotate(3deg); } }
+.tfa.act-nod .c-body-g { animation: tfa-nod .5s ease-in-out 2; }
+@keyframes tfa-nod { 0%, 100% { transform: rotate(0); } 50% { transform: translateY(2px) rotate(3deg); } }
+.tfa.act-wiggle .c-rig { animation: tfa-wiggle .7s ease-in-out 1; }
+@keyframes tfa-wiggle { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-8deg); } 40% { transform: rotate(7deg); } 60% { transform: rotate(-5deg); } 80% { transform: rotate(3deg); } }
+.tfa.act-stretch .c-arm-l { animation: tfa-cheer-l 1.4s ease-in-out 1 alternate; }
+.tfa.act-stretch .c-arm-r { animation: tfa-cheer-r 1.4s ease-in-out 1 alternate; }
+.tfa.act-stretch .c-body-g { animation: tfa-stretch 1.4s ease-in-out 1; }
+@keyframes tfa-stretch { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(.96, 1.08); } }
+.tfa.act-pose .c-arm-r { animation: tfa-pose 1.6s ease-in-out 1; }
+.tfa.act-pose .c-rig { animation: tfa-lean 1.6s ease-in-out 1; }
+@keyframes tfa-pose { 0%, 100% { transform: rotate(0); } 25%, 75% { transform: rotate(-135deg); } }
+@keyframes tfa-lean { 0%, 100% { transform: rotate(0); } 25%, 75% { transform: rotate(-6deg); } }
+.tfa.act-scan .c-body-g { animation: tfa-scan 1.8s ease-in-out 1; }
+@keyframes tfa-scan { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-6deg); } 70% { transform: rotate(6deg); } }
+.tfa.act-sway .c-rig { animation: tfa-swayb 2.4s ease-in-out 1; }
+@keyframes tfa-swayb { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-5deg); } 75% { transform: rotate(5deg); } }
+.tfa.act-tap .c-leg-r { animation: tfa-tap .3s ease-in-out 6 alternate; }
+@keyframes tfa-tap { from { transform: rotate(0); } to { transform: rotate(-16deg); } }
+.tfa.act-spin .c-rig { animation: tfa-spin .45s ease-in-out 2; transform-box: fill-box; transform-origin: center; }
+@keyframes tfa-spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+.tfa.act-slump .c-rig { animation: tfa-slump 1.6s ease-in-out 1; }
+@keyframes tfa-slump { 0%, 100% { transform: scale(1, 1); } 30%, 70% { transform: translateY(2px) scale(1.04, .94); } }
+.tfa.is-sitting .c-leg-l { transform: rotate(70deg) translate(2px, -3px); }
+.tfa.is-sitting .c-leg-r { transform: rotate(-70deg) translate(-2px, -3px); }
+.tfa.is-sitting .c-rig { transform: translateY(5px); }
+.tfa.is-sitting .c-shadow { transform: scaleX(1.1); }
+.tfa.is-talking .tfc { --talk: 1; }
+
+/* spawn / leave */
+.tfa.is-entering { animation: tfa-in .5s cubic-bezier(.3, 1.4, .5, 1) 1; }
+@keyframes tfa-in { from { opacity: 0; } to { opacity: 1; } }
+.tfa.is-leaving { opacity: 0; transition: opacity .5s ease; }
+
+/* ================= Speech bubbles ================= */
+.tfb { position: absolute; left: 50%; bottom: calc(100% - 6px); transform: translateX(-50%) translateY(6px) scale(.92); transform-origin: 50% 100%;
+  min-width: 90px; max-width: 220px; width: max-content; padding: 8px 12px; border-radius: 16px;
+  background: var(--bubble-bg, #fffdf9); color: var(--bubble-ink, #231c33); font: 500 12.5px/1.35 var(--font-ui);
+  box-shadow: 0 6px 18px rgba(25, 18, 45, .18), 0 1px 0 rgba(255, 255, 255, .6) inset; opacity: 0; pointer-events: none;
+  transition: opacity .22s ease, transform .3s cubic-bezier(.3, 1.4, .5, 1), bottom .3s ease; text-align: center; z-index: 3; }
+.tfb::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 12px; height: 12px; background: inherit; transform: translateX(-50%) rotate(45deg); border-radius: 2px; }
+.tfb.show { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+.tfb.tone-alert { background: #fff3e6; box-shadow: 0 6px 18px rgba(240, 120, 40, .25); }
+.tfb.tone-sad { background: #eef3ff; }
+.tfb.tone-party { background: #fff7d6; }
+.tfb b { font-weight: 700; }
+
+/* ================= Mini avatars (lists) ================= */
+.tfav { display: inline-block; width: var(--av, 30px); height: calc(var(--av, 30px) * 1.2); flex: none; position: relative; }
+.tfav .tfc .c-shadow { display: none; }
+.tfav .tfc .c-body-g { animation: none; }
+.tfav.is-hot .tfc .c-rig { animation: tfa-hop .42s ease-out 1; }
+
+/* ================= Reduced motion / quiet ================= */
+.tb-reduced .tfc *, .tb-reduced .tfa *, .tb-reduced .tfa { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+.tb-reduced .tfc .c-eyes { animation: none !important; }
+.tb-perf-low .tfc .c-body-g, .tb-perf-low .tfc .acc-sway, .tb-perf-low .tfc .acc-flop, .tb-perf-low .tfc .acc-flutter, .tb-perf-low .tfc .acc-blink { animation: none; }
+.tb-paused .tfc *, .tb-paused .tfa * { animation-play-state: paused !important; }
+
+/* ================= Activities & props ================= */
+.tfa__pb, .tfa__pf { position: absolute; inset: 0; pointer-events: none; }
+.tfa__pb { z-index: 0; } .tfa__flip > .tfc { position: relative; z-index: 1; } .tfa__pf { z-index: 2; }
+.tfp { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.tfp * { transform-box: view-box; }
+/* riding: lift the rider, pedal the legs, hands on the bars */
+.tfa.prop-bike .tfc { transform: translateY(-9%); }
+.tfa.prop-skate .tfc { transform: translateY(-3.5%); }
+.tfa.is-riding .pr-wheel { animation: pr-spin .45s linear infinite; }
+.tfa.is-riding .pr-crank { animation: pr-spin .5s linear infinite; }
+.tfa.prop-bike.is-riding .c-leg-l { animation: pr-pedal .5s ease-in-out infinite alternate; }
+.tfa.prop-bike.is-riding .c-leg-r { animation: pr-pedal .5s ease-in-out infinite alternate-reverse; }
+.tfa.prop-bike .c-arm-r, .tfa.prop-bike .c-arm-l { transform: rotate(-38deg); }
+.tfa.prop-skate.is-riding .c-rig { animation: pr-glide 1.2s ease-in-out infinite; }
+.tfa.prop-skate .c-arm-l { transform: rotate(60deg); } .tfa.prop-skate .c-arm-r { transform: rotate(-60deg); }
+@keyframes pr-spin { to { transform: rotate(360deg); } }
+@keyframes pr-pedal { from { transform: rotate(-34deg); } to { transform: rotate(34deg); } }
+@keyframes pr-glide { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg) translateY(-1px); } }
+/* flying */
+.tfa.is-flying .tfa__flip { animation: pr-fly 1.7s ease-in-out infinite; }
+.tfa.is-flying .c-shadow { opacity: 0; }
+.tfa.is-flying .c-leg-l { transform: rotate(14deg); } .tfa.is-flying .c-leg-r { transform: rotate(-6deg); }
+.tfa.prop-balloon .c-arm-r, .tfa.prop-balloons .c-arm-r, .tfa.prop-umbrella .c-arm-r, .tfa.prop-kite .c-arm-r { transform: rotate(-125deg); }
+.tfa.prop-parachute .c-arm-l { transform: rotate(150deg); } .tfa.prop-parachute .c-arm-r { transform: rotate(-150deg); }
+.tfa.prop-jetpack .tfa__flip { animation-duration: .9s; }
+.tfa.prop-jetpack .tfc { transform: rotate(8deg); }
+.pr-bob { animation: pr-bob 2.2s ease-in-out infinite; }
+.pr-flame { animation: pr-flame .12s linear infinite alternate; transform-origin: 34px 90px; }
+.pr-kbob { animation: pr-kite 2.6s ease-in-out infinite; }
+.pr-chute { animation: pr-sway 3s ease-in-out infinite; transform-origin: 50px 40px; }
+.pr-umb { animation: pr-sway 2.4s ease-in-out infinite; transform-origin: 88px 92px; }
+.pr-jug .j1 { animation: pr-j 1.2s linear infinite; } .pr-jug .j2 { animation: pr-j 1.2s linear infinite -.4s; } .pr-jug .j3 { animation: pr-j 1.2s linear infinite -.8s; }
+.tfa.prop-juggle .c-arm-l { animation: pr-hand 0.4s ease-in-out infinite alternate; } .tfa.prop-juggle .c-arm-r { animation: pr-hand 0.4s ease-in-out infinite alternate-reverse; }
+.tfa.is-heli .acc-spin > * { animation-duration: .12s; }
+.tfa.is-heli .c-arm-l { transform: rotate(40deg); } .tfa.is-heli .c-arm-r { transform: rotate(-40deg); }
+@keyframes pr-fly { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(2deg); } }
+.tfa.face-left.is-flying .tfa__flip { animation-name: pr-fly-l; }
+@keyframes pr-fly-l { 0%, 100% { transform: scaleX(-1) translateY(0) rotate(-2deg); } 50% { transform: scaleX(-1) translateY(-8px) rotate(2deg); } }
+@keyframes pr-bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-4px) rotate(3deg); } }
+@keyframes pr-flame { from { transform: scaleY(.8); opacity: .8; } to { transform: scaleY(1.15); opacity: 1; } }
+@keyframes pr-kite { 0%, 100% { transform: rotate(-10deg) translate(0, 0); } 50% { transform: rotate(12deg) translate(-6px, 6px); } }
+@keyframes pr-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes pr-j { 0% { transform: translate(-16px, 50px); } 25% { transform: translate(-8px, 0); } 50% { transform: translate(16px, 50px); } 51% { transform: translate(16px, 50px); } 75% { transform: translate(0, 30px); } 100% { transform: translate(-16px, 50px); } }
+@keyframes pr-hand { from { transform: rotate(-20deg); } to { transform: rotate(-60deg); } }
+
+/* hand-held deadline sign */
+.tfa__sign { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%) translateY(10px) scale(.9); opacity: 0; pointer-events: auto; z-index: 5;
+  transition: opacity .25s ease, transform .35s var(--ease-spring, ease); }
+.tfa__sign.show { opacity: 1; transform: translateX(-50%); }
+.tfa__sign::before, .tfa__sign::after { content: ""; position: absolute; bottom: -18px; width: 4px; height: 20px; background: #8a6a4a; border-radius: 2px; }
+.tfa__sign::before { left: 28%; } .tfa__sign::after { right: 28%; }
+.tfs { width: 200px; padding: 9px 11px 8px; border-radius: 12px; background: #fffaf0; color: #2b2234; box-shadow: 0 0 0 3px #3a2c4a inset, 0 10px 24px rgba(0, 0, 0, .28); font: 500 12px/1.3 var(--font-ui); text-align: left; }
+.tfs.lvl-imminent { background: #fff1de; } .tfs.lvl-overdue { background: #ffe9e7; }
+.tfs__lvl { font: 700 10px var(--font-ui); text-transform: uppercase; letter-spacing: .08em; color: #b4570a; }
+.tfs.lvl-overdue .tfs__lvl { color: #c4282e; }
+.tfs__title { font: 600 14px/1.25 var(--font-display); margin: 2px 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.tfs__time { font-size: 11.5px; font-weight: 600; color: #6b6078; font-variant-numeric: tabular-nums; }
+.tfs__acts { display: flex; gap: 4px; margin-top: 6px; }
+.tfs__btn { flex: 1; display: grid; place-items: center; height: 24px; border-radius: 7px; background: rgba(43, 34, 52, .08); color: #2b2234; }
+.tfs__btn:hover { background: rgba(43, 34, 52, .16); }
+.tfs__btn.ok { background: #36b26a; color: #fff; }
+.tfa.has-sign .c-arm-l { transform: rotate(150deg); } .tfa.has-sign .c-arm-r { transform: rotate(-150deg); }
+
+/* ball + confetti */
+.chx { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 700; }
+.chx-ball { width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #ff6b57 45%, #c43a2a); box-shadow: 0 4px 8px rgba(0, 0, 0, .25); }
+.chx-confetti i { position: absolute; width: 8px; height: 12px; border-radius: 2px; background: var(--c); animation: chx-conf var(--d) cubic-bezier(.2, .7, .3, 1) forwards; }
+@keyframes chx-conf { 0% { transform: translate(0, 0) rotate(0); opacity: 1; } 100% { transform: translate(var(--dx), calc(var(--dy) * -1 + 160px)) rotate(var(--r)); opacity: 0; } }
+.chx-confetti i:nth-child(odd) { animation-name: chx-conf2; }
+@keyframes chx-conf2 { 0% { transform: translate(0, 0) rotate(0); opacity: 1; } 40% { transform: translate(calc(var(--dx) * .6), var(--dy)) rotate(calc(var(--r) * .5)); opacity: 1; } 100% { transform: translate(var(--dx), 60px) rotate(var(--r)); opacity: 0; } }
+.tb-reduced .chx-confetti, .tb-reduced .chx-ball { display: none; }
+
+/* theme-consistent shading for buddies on wallpapers */
+.ch-layer { --char-filter: none; }
+.ch-layer .tfa__flip { filter: var(--char-filter); }
+[data-tint="night"] .ch-layer { --char-filter: brightness(.9) saturate(1.05) drop-shadow(0 0 6px rgba(160, 220, 255, .28)); }
+[data-tint="neon"] .ch-layer { --char-filter: saturate(1.15) drop-shadow(0 0 7px rgba(255, 79, 216, .35)); }
+[data-tint="dusk"] .ch-layer { --char-filter: brightness(.96) sepia(.08) drop-shadow(0 0 5px rgba(255, 180, 140, .3)); }
+[data-tint="warm"] .ch-layer { --char-filter: sepia(.12) saturate(1.05); }
+.tfa.act-bow .c-rig { animation: tfa-bow 1.2s ease-in-out 1; transform-box: fill-box; transform-origin: center bottom; }
+@keyframes tfa-bow { 0%, 100% { transform: rotate(0); } 30%, 70% { transform: rotate(18deg); } }
+.tfa.act-cheer .c-rig { animation: tfa-cheer 1s ease-in-out 2; }
+.tfa.act-cheer .c-arm-l, .tfa.act-cheer .c-arm-r { animation: tfa-cheer-arm .5s ease-in-out 4; }
+@keyframes tfa-cheer { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes tfa-cheer-arm { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-160deg); } }

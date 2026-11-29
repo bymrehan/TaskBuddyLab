@@ -1,0 +1,25 @@
+/* About & Privacy pages */
+body.doc { overflow: auto; background: var(--bg); color: var(--ink); }
+.doc__wrap { max-width: 820px; margin: 0 auto; padding: 48px 28px 80px; }
+.doc__hero { display: flex; align-items: center; gap: 22px; margin-bottom: 30px; }
+.doc__hero h1 { font: 600 40px/1.05 var(--font-display); margin: 0; }
+.doc__hero p { margin: 6px 0 0; color: var(--ink-2); font-size: 17px; }
+.doc__brand { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.doc h2 { font: 600 22px var(--font-display); margin: 34px 0 10px; }
+.doc h3 { font: 600 16px var(--font-display); margin: 20px 0 6px; }
+.doc p, .doc li { color: var(--ink-2); line-height: 1.7; font-size: 15px; }
+.doc li { margin: 4px 0; }
+.doc code { font-size: 13px; background: var(--surface-2); padding: 2px 6px; border-radius: 6px; }
+.doc table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+.doc th, .doc td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-2); }
+.doc th { color: var(--ink); font-weight: 600; background: var(--surface-2); }
+.doc__cast { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin: 16px 0; }
+.doc__member { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
+.doc__member .w { width: 70px; height: 84px; }
+.doc__member b { font: 600 16px var(--font-display); }
+.doc__member span { font-size: 12px; color: var(--accent); font-weight: 600; }
+.doc__member small { font-size: 12.5px; color: var(--ink-3); line-height: 1.4; }
+.doc__card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px 22px; margin: 14px 0; }
+.doc__foot { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); display: flex; gap: 16px; flex-wrap: wrap; }
+.doc a { color: var(--sky); }
+.ph { background: var(--butter-100); color: #7a5a00; padding: 1px 6px; border-radius: 5px; font-size: 13px; }
