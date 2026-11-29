@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Cast preview</title>
+<link rel="stylesheet" href="/styles/tokens.css">
+<link rel="stylesheet" href="/styles/chars.css">
+<style>
+ body{margin:0;padding:16px;background:#f6f1ea;font-family:Inter,sans-serif}
+ .row{display:flex;gap:6px;align-items:flex-end;margin-bottom:6px}
+ .cell{width:96px;text-align:center;font-size:10px;color:#555}
+ .cell .w{width:90px;height:108px;margin:auto}
+ h3{margin:4px 0;font:600 13px Fredoka}
+ .big{display:flex;gap:18px;margin:10px 0 18px}
+ .big .w{width:150px;height:180px}
+</style></head>
+<body>
+<div class="big" id="big"></div>
+<div id="grid"></div>
+<script type="module">
+import { characterSVG, applyExpression, EXPRESSIONS } from "/src/chars/svg.js";
+import { CAST } from "/src/chars/cast.js";
+const big = document.getElementById("big");
+CAST.forEach((c) => { const d = document.createElement("div"); d.className = "cell"; d.innerHTML = `<div class="w">${characterSVG({ id: c.id })}</div><h3>${c.name}</h3>`; big.appendChild(d); });
+const grid = document.getElementById("grid");
+const exps = Object.keys(EXPRESSIONS);
+CAST.forEach((c, ci) => {
+  const row = document.createElement("div"); row.className = "row";
+  exps.forEach((e) => { const d = document.createElement("div"); d.className = "cell"; d.innerHTML = `<div class="w">${characterSVG({ id: c.id, variant: ci % 3 === 2 ? 1 : 0 })}</div>${e}`; applyExpression(d.querySelector("svg"), e); row.appendChild(d); });
+  grid.appendChild(row);
+});
+document.querySelectorAll(".tfc").forEach((s) => s.style.setProperty("--blink", "999s"));
+</script>
+</body></html>

@@ -1,0 +1,7 @@
+﻿<!doctype html><html><head><meta charset="utf-8"><title>Wallpapers</title>
+<style>body{margin:0;background:#111;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px;font:12px Inter,sans-serif;color:#ddd}
+.c{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:6px}.c svg{position:absolute;inset:0;width:100%;height:100%}.c b{position:absolute;left:8px;bottom:6px;text-shadow:0 1px 3px #000}</style></head>
+<body><script type="module">
+import { WALLPAPERS, wallpaperSVG } from "/src/looks/wallpapers.js";
+for (const w of WALLPAPERS) { const d = document.createElement("div"); d.className = "c"; d.innerHTML = wallpaperSVG(w.id) + "<b>" + w.name + "</b>"; document.body.appendChild(d); }
+</script></body></html>
